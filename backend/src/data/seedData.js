@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { PARTS_CATALOG } from './partsCatalog.js';
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -216,7 +217,7 @@ export const FALLBACK_OPTIONS = [
 ];
 
 export function buildSeedListings(now = Date.now()) {
-  return [
+  const baseListings = [
     // Flagship demo scenario:
     // 1. Kulkarni Bearing House (3.0 km, Ring 1): NBC 6204 ZZ (Safe equivalent, Refurbished, confirmed 12m ago)
     {
@@ -367,6 +368,26 @@ export function buildSeedListings(now = Date.now()) {
       lastVerifiedAt: new Date(now - 12 * DAY_MS).toISOString(),
     },
   ];
+
+  const kulkarniParts = new Set(
+    baseListings.filter((l) => l.supplierId === 'sup-kulkarni').map((l) => l.partNumber),
+  );
+  PARTS_CATALOG.forEach((part, idx) => {
+    if (!kulkarniParts.has(part.partNumber)) {
+      baseListings.push({
+        id: `lst-k-${idx + 200}`,
+        supplierId: 'sup-kulkarni',
+        partNumber: part.partNumber,
+        displayName: part.name,
+        quantity: 6 + (idx % 5) * 2,
+        condition: 'New',
+        priceInr: 220 + (idx % 8) * 65,
+        lastVerifiedAt: new Date(now - 15 * MINUTE_MS).toISOString(),
+      });
+    }
+  });
+
+  return baseListings;
 }
 
 export function buildSeedUsers() {
