@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+:root {
+  --signal: #FFD100;
+  --signal-tint: #FFF1A8;
+  --ink: #12141C;
+  --cloud: #F4F5F8;
+  --fresh: #06704A;
+  --check: #1F4FD8;
+  --risk: #C42B31;
+  --line: #E3E6EC;
+  --mute: #4A5060;
+  --f-display: "Archivo", "Arial Black", sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-hand: "Caveat", cursive;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cloud);
+    color: var(--ink);
+    font-family: var(--f-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .pp-disp {
+    font-family: var(--f-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  .pp-disp-n {
+    font-family: var(--f-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .pp-mono {
+    font-family: var(--f-mono);
+  }
+
+  .pp-hand {
+    font-family: var(--f-hand);
+  }
+
+  .pp-eyebrow {
+    font: 500 12px/1 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .pp-hl {
+    background: linear-gradient(transparent 60%, var(--signal) 60%);
+    padding: 0 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .pp-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .pp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink);
+    font: 600 15px/1 var(--f-body);
+    color: var(--ink);
+    background: transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pp-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 -2px var(--ink);
+  }
+
+  .pp-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .pp-btn.acc {
+    background: var(--signal);
+  }
+
+  .pp-btn.ink {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .pp-btn.ink:hover:not(:disabled) {
+    box-shadow: 0 6px 0 -2px var(--signal);
+  }
+
+  .pp-btn:focus-visible,
+  .pp-nav-a:focus-visible,
+  .pp-ring:focus-visible,
+  .pp-offer:focus-visible {
+    outline: 3px solid var(--check);
+    outline-offset: 3px;
+  }
+
+  .pp-nav-a {
+    font: 500 15px/1 var(--f-body);
+    color: var(--mute);
+    padding: 10px 2px;
+    text-decoration: none;
+  }
+
+  .pp-nav-a:hover,
+  .pp-nav-a[aria-current="page"] {
+    color: var(--ink);
+    box-shadow: inset 0 -3px 0 var(--signal);
+  }
+
+  .pp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    font: 600 12px/1 var(--f-mono);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pp-chip.g {
+    background: #E3F5EC;
+    color: var(--fresh);
+  }
+
+  .pp-chip.b {
+    background: #E8EEFF;
+    color: var(--check);
+  }
+
+  .pp-chip.r {
+    background: #FDECEC;
+    color: var(--risk);
+  }
+
+  .pp-chip.n {
+    background: #EEF0F4;
+    color: var(--mute);
+  }
+
+  .pp-tag {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    padding: 20px 22px 20px 60px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(18, 20, 28, 0.04), 0 18px 34px -26px rgba(18, 20, 28, 0.35);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pp-tag::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 24px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .pp-tag[aria-pressed="true"] {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--signal);
+  }
+
+  .pp-ring {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid #D5D9E1;
+    background: #fff;
+    font: 600 14px/1 var(--f-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pp-ring[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .pp-rank {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--signal);
+    font: 800 14px/1 var(--f-display);
+    color: var(--ink);
+  }
+
+  .pp-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: #E9ECF1;
+    overflow: hidden;
+  }
+
+  .pp-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  .pp-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1.5px solid #D5D9E1;
+    background: #fff;
+    font: 500 15px/1.2 var(--f-body);
+    color: var(--ink);
+  }
+
+  .pp-input:focus {
+    outline: 3px solid var(--check);
+    outline-offset: 2px;
+    border-color: var(--ink);
+  }
+
+  .pp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@keyframes pp-ripple {
+  0% {
+    transform: scale(0.14);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.pp-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pp-ripple 5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.pp-r2 {
+  animation-delay: 1.65s;
+}
+.pp-r3 {
+  animation-delay: 3.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-r {
+    animation: none;
+    opacity: 0.3;
+    transform: none;
+  }
+  .pp-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .pp-tag {
+    padding: 52px 18px 18px 18px;
+  }
+  .pp-tag::before {
+    left: 18px;
+    top: 20px;
+  }
+}
